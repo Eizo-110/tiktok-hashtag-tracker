@@ -47,10 +47,10 @@ jobs:
 
       - name: Install Playwright browsers
         run: |
-          # 关键步骤：清理可能存在的旧缓存
           rm -rf ~/.cache/ms-playwright
           python -m playwright install
-          # python -m playwright install-deps  <-- 删除或注释掉这一行
+          sudo apt-get update
+          sudo apt-get install -y libicu78 libxml2-16 libvpx12 libx264-165
         env:
           PLAYWRIGHT_HOST_PLATFORM_OVERRIDE: ubuntu24.04-x64
 
