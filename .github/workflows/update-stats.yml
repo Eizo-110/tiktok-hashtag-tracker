@@ -49,7 +49,7 @@ jobs:
         run: |
           rm -rf ~/.cache/ms-playwright
           python -m playwright install
-          python -m playwright install-deps
+          # python -m playwright install-deps  <-- 删除或注释掉这一行
 
       - name: Scrape new data values
         run: ./scrape.py
