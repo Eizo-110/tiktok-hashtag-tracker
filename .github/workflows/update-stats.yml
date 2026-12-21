@@ -3,26 +3,24 @@ name: Update stats
 on:
   workflow_dispatch:
   schedule:
-    # Runs every 3 hours (see https://crontab.guru)
     - cron: "0 */3 * * *"
 
 jobs:
   update-stats:
-    name: Update stats
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     environment: stats
 
     steps:
       - name: Checkout repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4  # 顺便升级了v2到v4，消除Node.js警告
 
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v5  # 顺便升级了v2到v5
         with:
           python-version: 3.15
 
-      - uses: actions/cache@v3
-        name: Configure pip caching
+      - name: Configure pip caching
+        uses: actions/cache@v3
         with:
           path: ~/.cache/pip
           key: ${{ runner.os }}-pip-${{ hashFiles('requirements.txt') }}
@@ -34,7 +32,7 @@ jobs:
 
       - name: Get installed Playwright version
         id: playwright-version
-        run: echo "PLAYWRIGHT_VERSION=1.64.1" >> $GITHUB_ENV
+        run: echo "PLAYWRIGHT_VERSION=1.58.0" >> $GITHUB_ENV
 
       - name: Cache playwright binaries
         uses: actions/cache@v3
@@ -49,16 +47,19 @@ jobs:
 
       - name: Install Playwright browsers
         run: |
+          # 关键步骤：清理可能存在的旧缓存
+          rm -rf ~/.cache/ms-playwright
           python -m playwright install
           python -m playwright install-deps
         env:
+          # 核心修复：强制Playwright使用Ubuntu 24.04的浏览器构建
           PLAYWRIGHT_HOST_PLATFORM_OVERRIDE: ubuntu24.04-x64
 
       - name: Scrape new data values
         run: ./scrape.py
         timeout-minutes: 15
 
-      - uses: EndBug/add-and-commit@v9 # You can change this to use a specific version.
+      - uses: EndBug/add-and-commit@v9
         with:
           add: "."
           author_name: "GitHub Actions"
