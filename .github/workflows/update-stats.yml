@@ -50,9 +50,8 @@ jobs:
           # 关键步骤：清理可能存在的旧缓存
           rm -rf ~/.cache/ms-playwright
           python -m playwright install
-          python -m playwright install-deps
+          # python -m playwright install-deps  <-- 删除或注释掉这一行
         env:
-          # 核心修复：强制Playwright使用Ubuntu 24.04的浏览器构建
           PLAYWRIGHT_HOST_PLATFORM_OVERRIDE: ubuntu24.04-x64
 
       - name: Scrape new data values
