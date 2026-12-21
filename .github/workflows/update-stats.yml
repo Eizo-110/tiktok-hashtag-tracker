@@ -49,10 +49,7 @@ jobs:
         run: |
           rm -rf ~/.cache/ms-playwright
           python -m playwright install
-          sudo apt-get update
-          sudo apt-get install -y libicu78 libxml2-16 libvpx12 libx264-165
-        env:
-          PLAYWRIGHT_HOST_PLATFORM_OVERRIDE: ubuntu24.04-x64
+          python -m playwright install-deps
 
       - name: Scrape new data values
         run: ./scrape.py
