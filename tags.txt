@@ -196,3 +196,5 @@ tjpayne -- #requests
 interceptstjpayne -- #requests
 firepower -- #requests
 mirbenitz -- #requests
+skincare -- #beauty #skincareroutine
+fitness -- #homeworkout #gym
